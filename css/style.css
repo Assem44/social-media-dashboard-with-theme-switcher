@@ -1,0 +1,265 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+:root {
+    --green: hsl(163, 72%, 41%);
+    --red: hsl(356, 69%, 56%);
+    --main: hsl(0, 100%, 100%);
+    --top-bg: hsl(225, 100%, 98%);
+    --card-bg: hsl(227, 47%, 96%);
+    --toggle-bg: hsl(230, 22%, 74%);
+    --white: hsl(230, 17%, 14%);
+    --dark-gray: hsl(228, 12%, 44%);
+    --card-hover: brightness(0.9);
+}
+.dark {
+    --main: hsl(230, 17%, 14%);
+    --top-bg: hsl(232, 19%, 15%);
+    --card-bg: hsl(228, 28%, 20%);
+    --toggle-bg: linear-gradient(60deg, hsl(210, 79%, 56%), hsl(146, 68%, 55%));
+    --card-hover: brightness(1.3);
+    --white: hsl(0, 100%, 100%);
+    --dark-gray: hsl(230, 22%, 74%);
+}
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    transition: all 0.35s;
+}
+body {
+    background-color: var(--main);
+    height: 100vh;
+    font-family: "Inter", sans-serif;
+}
+header .container,
+main section {
+    width: 90%;
+    margin: auto;
+}
+strong,
+h1 {
+    color: var(--white) !important;
+}
+h2,
+small {
+    color: var(--dark-gray) !important;
+}
+.card {
+    background-color: var(--card-bg);
+    border-radius: 4px;
+    width: calc((100% - 75px)/ 4);
+    cursor: pointer;
+}
+.card:hover {
+    filter: var(--card-hover);
+}
+header {
+    background-color: var(--top-bg);
+    border-radius: 0 0 21px 21px;
+    padding: 25px 0;
+    height: 233px;
+}
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.container .left h1 {
+    color: var(--gray-text);
+}
+.container .left small {
+    display: block;
+    margin-top: 5px;
+}
+.container .toggle {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.container .toggle:has(#toggle-btn:checked):hover small {
+    color: #fff !important;
+}
+.container .toggle .btn label {
+    display: block;
+    width: 33px;
+    height: 17px;
+    background: var(--toggle-bg);
+    border-radius: 15px;
+    position: relative;
+    cursor: pointer;
+}
+.container .toggle .btn label:hover {
+    background-image: linear-gradient(60deg, hsl(210, 79%, 56%), hsl(146, 68%, 55%));
+}
+.container .toggle .btn label::after {
+    position: absolute;
+    content: '';
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background-color: var(--main);
+    top: 2px;
+    right: 2px;
+    transition: right 0.3s;
+}
+.toggle .btn input:checked~label::after {
+    right: calc((100% - 13px) - 2px);
+}
+main {
+    position: relative;
+    top: -110px;
+}
+main .statistics {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+.statistics .card {
+    height: 215px;
+    background-color: var(--card-bg);
+    position: relative;
+    border-radius: 0 0 4px 4px;
+}
+.card::before {
+    position: absolute;
+    content: '';
+    top: -4px;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--app-color);
+    border-radius: 4px 4px 0 0;
+}
+.card>div {
+    margin: 25px 0;
+}
+.card .info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+.card .followers-count {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.followers-count strong {
+    font-size: 62px;
+    font-size: 3em;
+}
+.followers-count small {
+    letter-spacing: 4px;
+    font-size: 0.8em;
+}
+.card .today {
+    color: var(--green);
+    font-size: small;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 35px;
+}
+.overview {
+    padding: 40px 0;
+}
+.overview h2 {
+    color: var(--gray-text);
+}
+.overview>div {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 25px;
+}
+.overview div .card>div {
+    width: 85%;
+    margin: 20px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.overview .card .title {
+    color: var(--d-gray-text);
+    font-weight: bold;
+}
+.overview .card .down {
+    margin-bottom: 15px;
+}
+.overview .card .down strong {
+    font-size: xx-large;
+}
+.card .down div {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+.down div small {
+    color: var(--green);
+}
+.lower {
+    color: var(--red) !important;
+}
+/* for mobiles */
+@media (max-width:600px) {
+    header {
+        padding-top: 30px;
+        height: 205px;
+    }
+
+    header .container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    header .container .left h1 {
+        font-size: 26px;
+    }
+
+    header .container .toggle {
+        padding-top: 20px;
+        border-top: 1px solid #ccc;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    main {
+        top: -30px;
+    }
+
+    main .statistics {
+        flex-direction: column;
+    }
+
+    .card {
+        width: 100%;
+    }
+}
+/* for smallst mobile like iPhone 5/SE الأصلي */
+@media (max-width: 325px) {
+    header {
+        height: 200px;
+    }
+
+    header .container .left h1 {
+        font-size: 24px;
+    }
+
+    main {
+        top: -30px;
+    }
+}
+/* for tablets and laptops */
+@media (min-width: 601px) and (max-width:1023px) {
+    main .statistics {
+        flex-wrap: wrap;
+        gap: 25px;
+    }
+
+    .card {
+        width: calc((100% - 25px) / 2);
+    }
+}
